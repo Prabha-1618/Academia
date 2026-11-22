@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia — Your Student Life, Organized.</title>
+  
+  <!-- Modern, clean typography: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Immediate early theme application to avoid any white flash in dark mode -->
+  <script>
+    (function() {
+      try {
+        let savedTheme = (localStorage.getItem("skillsprint_color_theme") || "blue").replace(/"/g, "");
+        let savedMode  = (localStorage.getItem("skillsprint_display_mode") || "light").replace(/"/g, "");
+        if (!["blue", "teal", "red"].includes(savedTheme)) savedTheme = "blue";
+        if (!["light", "dark"].includes(savedMode)) savedMode = "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        document.documentElement.setAttribute("data-mode", savedMode);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "blue");
+        document.documentElement.setAttribute("data-mode", "light");
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- =========================================================
+       1. NAVIGATION BAR
+       Minimal, production-grade navbar.
+       ========================================================= -->
+  <header class="site-header">
+    <div class="nav-container container">
+      <!-- Brand Identity -->
+      <a href="#home" class="brand" aria-label="Academia Home">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span class="brand-name">Academia</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <a href="#planner" class="nav-link">Planner</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#preview" class="nav-link">Live Workspace</a>
+        <a href="#methodology" class="nav-link">Methodology</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        
+        <!-- Mobile Drawer CTA -->
+        <div class="mobile-cta">
+          <a href="dashboard.html" class="btn btn-primary btn-block">Get Started (Dashboard)</a>
+        </div>
+      </nav>
+
+      <!-- Navigation Actions -->
+      <div class="nav-actions">
+        <button class="topbar-mode-toggle" id="themeQuickToggleBtn" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode" style="margin-right: 0.25rem;">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="btn btn-ghost open-modal-btn">Quick Plan</button>
+        <a href="dashboard.html" class="btn btn-primary">Get Started</a>
+
+        <!-- Minimal Hamburger Button -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION
+         Editorial, restrained, focused on solving the real student problem.
+         ========================================================= -->
+    <section class="hero-section" id="home">
+      <div class="container hero-layout">
+        
+        <!-- Left: Value Proposition -->
+        <div class="hero-text-block">
+          <div class="meta-tag">
+            <span class="status-indicator"></span>
+            <span>Public Preview &bull; Built for Semester Coursework</span>
+          </div>
+
+          <h1 class="hero-headline">
+            A study planner that actually adapts when you fall behind.
+          </h1>
+
+          <p class="hero-summary">
+            Syllabi are unpredictable. You schedule two hours for lab records or problem sets, 
+            it takes four, and your entire week derails. Academia automatically rebalances 
+            your revision blocks around real sessional deadlines, exam weightages, and energy levels.
+          </p>
+
+          <div class="hero-cta-bar">
+            <button class="btn btn-primary btn-md open-modal-btn" id="heroGetStartedBtn">
+              Generate Custom Schedule
+            </button>
+            <a href="dashboard.html" class="btn btn-secondary btn-md">
+              Open Student Dashboard &rarr;
+            </a>
+          </div>
+
+          <!-- Grounded, authentic attributes (No fake social proof) -->
+          <div class="proof-bar">
+            <div class="proof-stat">
+              <span class="stat-value">Local Storage</span>
+              <span class="stat-desc">Saved directly in your browser</span>
+            </div>
+            <div class="proof-divider"></div>
+            <div class="proof-stat">
+              <span class="stat-value">Adaptive Buffers</span>
+              <span class="stat-desc">Calibrated to your daily hours</span>
+            </div>
+            <div class="proof-divider"></div>
+            <div class="proof-stat">
+              <span class="stat-value">Zero Accounts</span>
+              <span class="stat-desc">100% private & client-side</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Live Workspace Mockup -->
+        <div class="hero-preview-block" id="preview">
+          <div class="workspace-window dashboard-mockup">
+            
+            <!-- Window Titlebar -->
+            <div class="window-titlebar mockup-header">
+              <div class="window-controls mockup-dots">
+                <span class="control-dot"></span>
+                <span class="control-dot"></span>
+                <span class="control-dot"></span>
+              </div>
+              <div class="window-title mockup-title" id="workspaceHeaderTitle">
+                <span class="course-code">SEMESTER_04</span> / Today's Focus Queue
+              </div>
+              <div class="window-meta mockup-chip" id="workspaceStatusBadge">Interactive Demo</div>
+            </div>
+
+            <!-- Window Content Area -->
+            <div class="window-canvas mockup-body">
+              
+              <!-- Sprint Progress Panel -->
+              <div class="sprint-status-card planner-card">
+                <div class="sprint-meta planner-card-header">
+                  <div>
+                    <span class="card-kicker" id="activePlanKicker">TODAY'S STUDY SPRINT</span>
+                    <h3 class="card-caption card-mini-title" id="activePlanCaption">B.Tech Engineering Core Modules</h3>
+                  </div>
+                  <div class="sprint-metric badge-percentage" id="progressSummaryText">1 of 3 done (33%)</div>
+                </div>
+                <div class="progress-track progress-bar-bg" role="progressbar" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-indicator progress-bar-fill" id="progressBarFill" style="width: 33%;"></div>
+                </div>
+              </div>
+
+              <!-- Interactive Task List (Real State & Persistence) -->
+              <div class="queue-section">
+                <div class="queue-header">
+                  <span class="queue-label tasks-heading">Interactive Focus Blocks</span>
+                  <div class="queue-actions">
+                    <span class="queue-hint">Click tasks to complete</span>
+                    <button class="btn-text-action" id="resetTasksBtn" title="Reset to sample Indian college coursework">Reset Demo</button>
+                  </div>
+                </div>
+
+                <!-- Dynamic container populated by script.js -->
+                <div class="task-queue mockup-tasks" id="taskQueueContainer">
+                  <!-- Populated dynamically via script.js -->
+                </div>
+              </div>
+
+              <!-- Adaptive Rebalance Notification -->
+              <div class="rebalance-callout ai-tip-card">
+                <svg class="callout-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <div class="callout-body ai-tip-text">
+                  <strong>Adaptive Buffer:</strong> Operating Systems lab took 35 mins extra. Academia shifted your Maths numericals to preserve your evening tea buffer.
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         3. DIVERSIFIED FEATURE SHOWCASE (ASYMMETRIC BENTO GRID)
+         Realistic Indian College Academic Examples
+         ========================================================= -->
+    <section class="features-section" id="features">
+      <div class="container">
+        
+        <!-- Section Header -->
+        <div class="section-intro">
+          <span class="section-kicker">ENGINEERED FOR REAL WORKLOADS</span>
+          <h2 class="section-heading">Designed around the reality of college, not an idealized fantasy.</h2>
+          <p class="section-description">
+            Most study apps break the moment a lab class overshoots or mid-sems get announced. 
+            Academia dynamically adapts to real academic constraints.
+          </p>
+        </div>
+
+        <!-- Asymmetric Feature Modules -->
+        <div class="bento-grid">
+          
+          <!-- Module 1: AI Study Planner (Wide Card) -->
+          <article class="bento-card bento-wide feature-card" id="planner">
+            <div class="bento-text">
+              <span class="module-number">01 / ADAPTIVE ENGINE</span>
+              <h3 class="bento-title feature-card-title">Dynamic Syllabus & Sessional Rebalancer</h3>
+              <p class="bento-desc feature-card-desc">
+                Feed in mid-sem exam dates once. If an assignment takes longer on Tuesday, 
+                Academia redistributes revision units across subsequent days so you never cram the night before.
+              </p>
+              <div class="module-tags">
+                <span class="module-tag">Spaced review cycles</span>
+                <span class="module-tag">PYQ weighting</span>
+                <span class="module-tag">Buffer-first scheduling</span>
+              </div>
+            </div>
+
+            <!-- UI Miniature: Adaptive Schedule Preview -->
+            <div class="bento-preview-panel">
+              <div class="mini-timeline">
+                <div class="timeline-row past">
+                  <span class="timeline-stamp">MON</span>
+                  <div class="timeline-pill">Engg Mathematics III (Fourier Series) &bull; Completed</div>
+                  <span class="timeline-badge-ok">Done</span>
+                </div>
+                <div class="timeline-row current">
+                  <span class="timeline-stamp">TUE</span>
+                  <div class="timeline-pill current-pill">DBMS Lab Record (+45m overage absorbed)</div>
+                  <span class="timeline-badge-rebalanced">Rebalanced</span>
+                </div>
+                <div class="timeline-row future">
+                  <span class="timeline-stamp">WED</span>
+                  <div class="timeline-pill future-pill">Operating Systems PYQs &bull; Auto-scaled to 1h 45m</div>
+                  <span class="timeline-badge-auto">Buffered</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 2: Smart Task Manager (Column) -->
+          <article class="bento-card feature-card">
+            <div class="bento-text">
+              <span class="module-number">02 / TASK EXECUTION</span>
+              <h3 class="bento-title feature-card-title">Priority Queue & Sessional Batches</h3>
+              <p class="bento-desc feature-card-desc">
+                Stop staring at an overwhelming to-do list. See only what needs your 
+                immediate focus today, ranked by due date and internal mark weightage.
+              </p>
+            </div>
+            <div class="mini-queue-widget">
+              <div class="mini-task-item high-priority">
+                <span class="priority-dot dot-urgent"></span>
+                <div class="mini-task-content">
+                  <span class="mini-task-name">CS 304: OS Lab Record Viva Prep</span>
+                  <span class="mini-task-due">Due tomorrow &bull; 25 marks internal assessment</span>
+                </div>
+              </div>
+              <div class="mini-task-item normal-priority">
+                <span class="priority-dot"></span>
+                <div class="mini-task-content">
+                  <span class="mini-task-name">GATE / NPTEL Problem Set: Data Structures</span>
+                  <span class="mini-task-due">Due Sunday &bull; 45m estimate</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 3: Structured Notes (Column) -->
+          <article class="bento-card feature-card">
+            <div class="bento-text">
+              <span class="module-number">03 / RETENTION</span>
+              <h3 class="bento-title feature-card-title">Lecture Notes & Key Synthesis</h3>
+              <p class="bento-desc feature-card-desc">
+                Keep markdown notes tied directly to your study sprints. Review key formulas 
+                and active-recall prompt cards extracted from your semester syllabus.
+              </p>
+            </div>
+            <div class="mini-note-widget">
+              <div class="note-snippet-header">
+                <span class="note-file-title">CS302_DBMS_Normalization_Rules.md</span>
+                <span class="note-type">Revision Card</span>
+              </div>
+              <div class="note-snippet-body">
+                <p>&bull; 3NF: No non-prime attribute is transitively dependent on key.</p>
+                <p>&bull; BCNF: In every FD X &rarr; Y, X must be a candidate key.</p>
+                <div class="note-action-tag">Generated 6 active recall cards for viva</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 4: Progress Tracker (Wide Row) -->
+          <article class="bento-card bento-wide feature-card" id="methodology">
+            <div class="bento-text">
+              <span class="module-number">04 / MASTERY ANALYTICS</span>
+              <h3 class="bento-title feature-card-title">Honest Consistency & Sessional Readiness</h3>
+              <p class="bento-desc feature-card-desc">
+                No fake "study streaks" that penalize you for college fest days or rest. 
+                Academia measures genuine syllabus coverage and sessional readiness.
+              </p>
+              <div class="module-tags">
+                <span class="module-tag">Course syllabus coverage %</span>
+                <span class="module-tag">PYQ completion rate</span>
+                <span class="module-tag">Exam readiness score</span>
+              </div>
+            </div>
+
+            <!-- UI Miniature: Real Progress Matrix -->
+            <div class="bento-preview-panel">
+              <div class="mini-metrics-grid">
+                <div class="metric-card">
+                  <span class="metric-label">DBMS (CS 302) Coverage</span>
+                  <span class="metric-number">78%</span>
+                  <div class="mini-bar"><div class="mini-bar-fill" style="width: 78%;"></div></div>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Engg Math (MA 201) Coverage</span>
+                  <span class="metric-number">64%</span>
+                  <div class="mini-bar"><div class="mini-bar-fill" style="width: 64%;"></div></div>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Mid-Sem Buffer Pool</span>
+                  <span class="metric-number">4.5 hrs</span>
+                  <span class="metric-sub">Reserved for numericals</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         4. CALL TO ACTION SECTION
+         ========================================================= -->
+    <section class="action-section">
+      <div class="container">
+        <div class="action-card">
+          <div class="action-header">
+            <span class="action-badge">STUDENT INITIATIVE</span>
+            <h2 class="action-title">Get your semester organized before midterms hit.</h2>
+            <p class="action-text">
+              Create your syllabus-driven study calendar in less than two minutes. 
+              Free for all students, stored locally in your browser.
+            </p>
+          </div>
+
+          <div class="action-cta-wrap">
+            <a href="dashboard.html" class="btn btn-primary btn-lg">
+              Launch Student Dashboard &rarr;
+            </a>
+            <span class="action-note">Instant browser generation &bull; Save or reset anytime</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- =========================================================
+       5. FOOTER
+       Clean, structured, editorial footer.
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      
+      <!-- Brand & Mission -->
+      <div class="footer-brand-col">
+        <div class="brand">
+          <svg class="brand-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span class="brand-name">Academia</span>
+        </div>
+        <p class="footer-description">
+          An adaptive student workspace designed for college students navigating 
+          demanding university courses, lab records, and semester exams.
+        </p>
+        <span class="footer-meta">Crafted with plain HTML, CSS, and Vanilla JavaScript.</span>
+      </div>
+
+      <!-- Product Navigation -->
+      <div class="footer-nav-col">
+        <h4 class="footer-label">Product</h4>
+        <ul class="footer-link-list">
+          <li><a href="#planner">Adaptive Planner</a></li>
+          <li><a href="#features">Priority Queue</a></li>
+          <li><a href="#preview">Live Workspace</a></li>
+          <li><a href="#methodology">Buffer Methodology</a></li>
+        </ul>
+      </div>
+
+      <!-- Student Resources -->
+      <div class="footer-nav-col">
+        <h4 class="footer-label">Resources</h4>
+        <ul class="footer-link-list">
+          <li><a href="#preview">Interactive Workspace</a></li>
+          <li><a href="#planner">Syllabus Buffer Guide</a></li>
+          <li><a href="#features">PYQ Analysis</a></li>
+          <li><a href="#methodology">Semester Analytics</a></li>
+        </ul>
+      </div>
+
+      <!-- Privacy & Project Details -->
+      <div class="footer-nav-col">
+        <h4 class="footer-label">System</h4>
+        <ul class="footer-link-list">
+          <li><a href="#" id="viewStorageBtn">Storage Status (Local)</a></li>
+          <li><a href="#" id="clearStorageBtn">Clear My Saved Data</a></li>
+          <li><a href="#home">Back to Top</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Colophon -->
+    <div class="footer-colophon container">
+      <div class="colophon-inner">
+        <p>&copy; 2026 Academia. Your Student Life, Organized.</p>
+        <div class="colophon-badges">
+          <span class="status-indicator"></span>
+          <span>Running locally in browser &bull; LocalStorage enabled</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =========================================================
+       6. ONBOARDING MODAL
+       Sharp, production-ready modal dialog with real schedule generator.
+       ========================================================= -->
+  <div class="modal-overlay" id="getStartedModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <!-- Modal Close Button -->
+      <button class="modal-close-btn" id="closeModalBtn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      
+      <div class="modal-header">
+        <span class="modal-tag">COURSE SETUP</span>
+        <h3 class="modal-title" id="modalTitle">Configure Your Study Sprint</h3>
+        <p class="modal-subtitle">Generate a custom syllabus-backed study timetable for your heaviest subject.</p>
+      </div>
+
+      <!-- Form with accessible validation -->
+      <form id="studyPlanForm" class="modal-form" novalidate>
+        <div class="form-group">
+          <label for="studentName" class="form-label">Student Name</label>
+          <input type="text" id="studentName" class="form-input" placeholder="e.g. Rahul Sharma or Priya Patel" autocomplete="name" required>
+          <span class="form-error" id="nameError" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="studySubject" class="form-label">Primary Course Code or Subject</label>
+          <input type="text" id="studySubject" class="form-input" placeholder="e.g. CS 302: DBMS or Engg Math III" required>
+          <span class="form-error" id="subjectError" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="dailyHours" class="form-label">Target Daily Study Time</label>
+          <select id="dailyHours" class="form-input">
+            <option value="1-2 hours">1 to 2 hours / day (Moderate)</option>
+            <option value="2-4 hours" selected>2 to 4 hours / day (Recommended)</option>
+            <option value="4+ hours">4+ hours / day (Mid-sem / Exam Sprint)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="generatePlanBtn">Generate Custom Schedule</button>
+        <p class="form-micro-copy">Saves instantly to your browser storage.</p>
+      </form>
+
+      <!-- Success Feedback with Actual Generated Timetable -->
+      <div class="modal-success" id="modalSuccessMsg" style="display: none;">
+        <div class="success-mark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h4 class="success-heading">Personalized Schedule Generated</h4>
+        <p id="successPersonalizedText" class="success-text"></p>
+
+        <!-- Container for the dynamically generated study plan -->
+        <div class="generated-schedule-box" id="generatedScheduleBox">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <div class="modal-actions-group">
+          <a href="dashboard.html" class="btn btn-primary btn-block" id="goToDashboardBtn" style="text-decoration: none;">Open Student Dashboard &rarr;</a>
+          <button class="btn btn-secondary btn-block" id="applyPlanBtn">Load Schedule into Preview Below</button>
+          <button class="btn btn-ghost btn-block" id="modalDoneBtn">Done / Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       7. JAVASCRIPT CONNECTION
+       ========================================================= -->
+  <script src="script.js"></script>
+</body>
+</html>

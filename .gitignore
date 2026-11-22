@@ -1,0 +1,42 @@
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE & Editor Directories
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment & Sensitive Files
+.env
+.env.*
+*.local
+credentials.json
+*.pem
+*.key
+
+# Logs & Temporary Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.temp
+
+# Node dependencies (if any build tool or server is used)
+node_modules/
+dist/
+build/
+
+# Assistant / Scratch files
+scratch/
+.system_generated/
+.gemini/
